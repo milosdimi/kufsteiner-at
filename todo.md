@@ -146,15 +146,27 @@ Diese Dateien aus `C:\DEV\kufsteiner` übernehmen und anpassen:
 - [x] **Erledigt 20.12.2026:** Eintrag in cPanel Git Version Control entfernt und `.git` im Domain-Ordner gelöscht (von Milos). Dort nie wieder ein Repo für diesen Ordner einrichten.
 - [x] E-Mail-Zustellbarkeit: SPF, DKIM, DMARC (p=none) und PTR in cPanel alle "Valid" (20.12.2026)
 
+### SEO/GEO-Ausbau (20.12.2026)
+- [x] Head: robots max-snippet/-video, og:image:type/alt pro Seite, twitter:image:alt, application-name
+- [x] Schema: Meisterbetrieb als hasCredential, Firmenbuchnummer, Geschäftsführung (Person), slogan, knowsAbout, mehrere Bilder; WebPage mit Bild, dateModified, Breadcrumb-Verweis, AboutPage/ContactPage/CollectionPage; Service mit Leistungsumfang + Zielgruppe
+- [x] Sitemap mit Bildern, lastmod aus Git (ändert sich nur bei echten Änderungen)
+- [x] robots.txt: eine Gruppe für alle Bots inkl. KI-Bots, /mailer.php für alle gesperrt
+- [x] llms.txt mit Fakten + FAQ, neu llms-full.txt (alle Leistungen DE/EN + FAQ)
+- [x] IndexNow: Schlüsseldatei + Ping an Bing & Co. nach jedem Deploy
+- [ ] Milos: Bing Webmaster Tools (Import aus Search Console), wichtig für ChatGPT/Copilot
+- [ ] Milos/Kunde: WKO Firmen A-Z, Herold.at, Apple Business Connect: gleiche Daten (Name, Adresse, Telefon, Website)
+- [ ] Kunde: Google-Bewertungen sammeln (Link aus dem Business Profile an zufriedene Kunden)
+
 ### Phase 7: Nach Go-live
-- [ ] Testanfrage live (Mail + Kundenbestätigung)
+- [x] Testanfrage live (20.12.2026): Kundenbestätigung kam an, CSV in /home/kufstein erstellt
+- [?] Kunde bestätigt Eingang bei office@reinigung-kufstein.tirol und veselinovic@kufnet.at
 - [ ] Alte URLs → Weiterleitung prüfen, 404-Seite prüfen (im Browser, nicht per curl!)
-- [ ] PageSpeed (pagespeed.web.dev) **einmal** laufen lassen
-- [ ] Search Console: Domain-Property, neue Sitemap einreichen (alte entfernen, wenn neue grün), Startseiten „Indexierung beantragen"
+- [x] PageSpeed live (20.12.2026): 100/100/100/100, Agentic browsing 3/3
+- [x] Sitemap in Search Console aktualisiert (20.12.2026). [ ] Startseite + /en/ „Indexierung beantragen“. Search Console: Domain-Property, neue Sitemap einreichen (alte entfernen, wenn neue grün), Startseiten „Indexierung beantragen"
 - [ ] Rich-Results-Test (FAQ-Rich-Results zeigt Google seit 2023 nur Behörden/Gesundheit, das ist normal)
 - [x] Alte Dateien aus dem Repo gelöscht (20.12.2026): Root-HTML, en/, css/, js/, alte robots/sitemap/404 und unbenutzte Bilder. In `img/` bleiben nur die Quellbilder für den Build (+ Original trockeneis-video.mp4)
-- [ ] Alte Dateien auf dem Server löschen (FTP-Deploy löscht nichts!): css/, js/, img/, alte *.html. **Nicht** löschen: `.well-known`, `.ftp-deploy-sync-state.json`, `.htaccess`, neue Dateien
-- [ ] Google Business Profile aktualisieren, Bewertungen sammeln → später `aggregateRating`
+- [x] (20.12.2026 erledigt) Alte Dateien auf dem Server löschen (FTP-Deploy löscht nichts!): css/, js/, img/, alte *.html. **Nicht** löschen: `.well-known`, `.ftp-deploy-sync-state.json`, `.htaccess`, neue Dateien
+- [x] Google Business Profile: Website-Link bleibt gleich (Domain unverändert). [ ] Öffnungszeiten/Telefon abgleichen. Google Business Profile aktualisieren, Bewertungen sammeln → später `aggregateRating`
 
 ---
 

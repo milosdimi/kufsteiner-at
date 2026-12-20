@@ -9,6 +9,8 @@ import { HOME, ABOUT, FAQ } from './content/pages.mjs';
 export const usedIcons = new Set();
 export let IMAGES = {}; // wird von build.mjs gesetzt: name → { w, h, widths, ext }
 export const setImages = (m) => { IMAGES = m; };
+export let MODIFIED = new Date().toISOString().slice(0, 10); // letzte Inhaltsänderung (build.mjs setzt Git-Datum)
+export const setModified = (d) => { MODIFIED = d; };
 
 export const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const strip = (s) => String(s).replace(/<[^>]+>/g, '');
@@ -49,8 +51,17 @@ function orgSchema(lang) {
     alternateName: 'Kufsteiner Gebäudereinigung',
     url: SITE.url + '/',
     logo: abs('/assets/brand/logo-full.png'),
-    image: abs('/assets/og/og-' + lang + '.jpg'),
+    image: [abs('/assets/og/og-' + lang + '.jpg'), abs('/assets/img/kufstein-bg-1200.jpg'), abs('/assets/img/about-1-1200.jpg')],
     description: strip(HOME[lang].lead),
+    slogan: HOME[lang].h1.join('').replace(/^Ihr /, ''),
+    knowsAbout: SERVICES.map((s) => s[lang].name),
+    hasCredential: {
+      '@type': 'EducationalOccupationalCredential',
+      credentialCategory: { de: 'Meisterprüfung', en: 'Master craftsman qualification (Meisterprüfung)' }[lang],
+      name: { de: 'Meisterbetrieb für Denkmal-, Fassaden- und Gebäudereinigung', en: 'Master-certified business (Meisterbetrieb) for monument, facade and building cleaning' }[lang],
+    },
+    identifier: { '@type': 'PropertyValue', propertyID: 'Firmenbuchnummer', value: SITE.fn },
+    employee: { '@type': 'Person', name: SITE.ceo, jobTitle: { de: 'Geschäftsführung', en: 'Managing Director' }[lang] },
     telephone: SITE.phoneIntl,
     email: SITE.email,
     foundingDate: SITE.founded,
@@ -83,19 +94,22 @@ function faqSchema(items) {
 // ---------------------------------------------------------------------------
 // Layout
 // ---------------------------------------------------------------------------
-export function layout({ lang, page, title, desc, alternates, body, schema = [], noindex = false, ogImage, slugKey }) {
+export function layout({ lang, page, title, desc, alternates, body, schema = [], noindex = false, ogImage, ogAlt, pageType, slugKey }) {
   const L = LANG_META[lang];
   const t = UI[lang];
   const canonical = abs(alternates[lang]);
   const og = ogImage || abs(`/assets/og/og-${lang}.jpg`);
+  const ogA = ogAlt || title;
+  const crumb = schema.find((x) => x['@type'] === 'BreadcrumbList');
+  if (crumb) crumb['@id'] = canonical + '#breadcrumb';
   const hreflangs = LANGS.map((l) => `<link rel="alternate" hreflang="${LANG_META[l].hreflang}" href="${abs(alternates[l])}">`).join('')
     + `<link rel="alternate" hreflang="x-default" href="${abs(alternates[DEFAULT_LANG])}">`;
 
   const graph = {
     '@context': 'https://schema.org',
     '@graph': [
-      { '@type': 'WebSite', '@id': SITE.url + '/#website', url: SITE.url + '/', name: SITE.name, inLanguage: LANGS, publisher: { '@id': SITE.url + '/#business' } },
-      { '@type': 'WebPage', '@id': canonical + '#webpage', url: canonical, name: title, description: desc, inLanguage: L.hreflang, isPartOf: { '@id': SITE.url + '/#website' }, about: { '@id': SITE.url + '/#business' } },
+      { '@type': 'WebSite', '@id': SITE.url + '/#website', url: SITE.url + '/', name: SITE.name, alternateName: ['Kufsteiner Gebäudereinigung', SITE.legalName], inLanguage: LANGS, publisher: { '@id': SITE.url + '/#business' } },
+      { '@type': pageType ? ['WebPage', pageType] : 'WebPage', '@id': canonical + '#webpage', url: canonical, name: title, description: desc, inLanguage: L.hreflang, isPartOf: { '@id': SITE.url + '/#website' }, about: { '@id': SITE.url + '/#business' }, primaryImageOfPage: { '@type': 'ImageObject', url: og, width: 1200, height: 630 }, dateModified: MODIFIED, ...(crumb ? { breadcrumb: { '@id': crumb['@id'] } } : {}) },
       orgSchema(lang),
       ...schema,
     ],
@@ -111,11 +125,13 @@ export function layout({ lang, page, title, desc, alternates, body, schema = [],
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
-<meta name="robots" content="${noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'}">
+<meta name="robots" content="${noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'}">
 <link rel="canonical" href="${canonical}">
 ${noindex ? '' : hreflangs}
 <meta name="theme-color" content="${SITE.brand.navy}">
 <meta name="author" content="${SITE.name}">
+<meta name="application-name" content="Kufsteiner">
+<meta name="apple-mobile-web-app-title" content="Kufsteiner">
 <meta name="geo.region" content="AT-7">
 <meta name="geo.placename" content="${SITE.address.city}">
 <meta name="geo.position" content="${SITE.geo.lat};${SITE.geo.lng}">
@@ -130,11 +146,13 @@ ${LANGS.filter((l) => l !== lang).map((l) => `<meta property="og:locale:alternat
 <meta property="og:image" content="${og}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="${esc(SITE.name)}">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="${esc(ogA)}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(desc)}">
 <meta name="twitter:image" content="${og}">
+<meta name="twitter:image:alt" content="${esc(ogA)}">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -429,7 +447,7 @@ ${quoteSection(lang, h.quoteEyebrow)}`;
   return {
     title: { de: 'Reinigung vom Meisterbetrieb in Kufstein – Leistungen | Kufsteiner', en: 'Cleaning services in Kufstein & region | Kufsteiner' }[lang],
     desc: { de: `${SERVICES.length} Leistungen vom Meisterbetrieb: Fassaden, Fenster, Büro, Hotel, Ferienwohnung, Stiegenhaus, Trockeneisstrahlen und mehr. Kufstein und Umgebung.`, en: `All ${SERVICES.length} services at a glance: facades, windows, offices, hotels, holiday apartments, stairwells, dry ice blasting and more. Kufstein, Tyrol.` }[lang],
-    body,
+    body, pageType: 'CollectionPage',
     schema: [breadcrumbSchema([[t.breadcrumbHome, url('home', lang)], [t.nav.services, url('services', lang)]]),
       { '@type': 'ItemList', itemListElement: SERVICES.map((s, i) => ({ '@type': 'ListItem', position: i + 1, name: s[lang].name, url: abs(url('service', lang, s.slug[lang])) })) }],
   };
@@ -471,10 +489,10 @@ ${section('', `<div class="wrap">${head(t.nav.services, t.related)}<div class="s
 `;
   return {
     title: d.title + ' | Kufsteiner', desc: d.desc, body,
-    ogImage: abs(`/assets/img/${s.img}-1200.jpg`),
+    ogImage: abs(`/assets/img/${s.img}-1200.jpg`), ogAlt: d.name,
     schema: [
       breadcrumbSchema(crumbs),
-      { '@type': 'Service', name: d.name, serviceType: d.nav, description: d.desc, url: abs(href), image: abs(`/assets/img/${s.img}-1200.jpg`), provider: { '@id': SITE.url + '/#business' }, areaServed: SITE.areas.map((a) => ({ '@type': 'City', name: a })), availableLanguage: LANGS },
+      { '@type': 'Service', name: d.name, serviceType: d.nav, description: d.desc, url: abs(href), image: abs(`/assets/img/${s.img}-1200.jpg`), provider: { '@id': SITE.url + '/#business' }, areaServed: SITE.areas.map((a) => ({ '@type': 'City', name: a })).concat([{ '@type': 'AdministrativeArea', name: 'Tirol' }]), audience: { '@type': 'Audience', audienceType: d.ideal }, hasOfferCatalog: { '@type': 'OfferCatalog', name: d.name, itemListElement: d.includes.map((x) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: x } })) } },
       faqSchema(d.faq),
     ],
   };
@@ -494,7 +512,7 @@ ${section('sec--facts', `<div class="wrap"><ul class="facts">${a.facts.map(([n, 
 ${section('', `<div class="wrap">${head(a.eyebrow, a.valuesTitle)}<div class="features features--4">${a.values.map(([ic, ti, tx]) => `<div class="feature feature--card" data-reveal><span class="feature__icon">${icon(ic)}</span><div><h3 class="h5">${ti}</h3><p>${tx}</p></div></div>`).join('')}</div></div>`)}
 ${section('sec--places', `<div class="wrap">${head(a.eyebrow, a.placesTitle)}<div class="places">${a.places.map(([img, ti, tx]) => `<figure class="place" data-reveal>${picture(img, ti, { sizes: '(min-width: 900px) 560px, 92vw' })}<figcaption><strong>${ti}</strong><span>${tx}</span></figcaption></figure>`).join('')}</div></div>`)}
 ${ctaBand(lang)}`;
-  return { title: a.title, desc: a.desc, body, schema: [breadcrumbSchema(crumbs), { '@type': 'AboutPage', url: abs(url('about', lang)), mainEntity: { '@id': SITE.url + '/#business' } }] };
+  return { title: a.title, desc: a.desc, body, pageType: 'AboutPage', schema: [breadcrumbSchema(crumbs)] };
 }
 
 export function contactPage(lang) {
@@ -513,7 +531,7 @@ ${section('', `<div class="wrap area">
 <ul class="checks"><li>${icon('clock')} ${t.hoursLong}</li><li>${icon('calendar')} ${t.weekend}</li></ul>
 <h2 class="h4 phones__h">${t.phones}</h2><ul class="phones">${SITE.phones.map((p) => `<li><a href="tel:${p.tel}">${icon('phone')}<span><strong>${p.display}</strong><small>${p.label[lang]}</small></span></a></li>`).join('')}</ul></div>
 ${mapBox(lang)}</div>`)}`;
-  return { title: T[3], desc: T[4], body, schema: [breadcrumbSchema(crumbs), { '@type': 'ContactPage', url: abs(url('contact', lang)), mainEntity: { '@id': SITE.url + '/#business' } }] };
+  return { title: T[3], desc: T[4], body, pageType: 'ContactPage', schema: [breadcrumbSchema(crumbs)] };
 }
 
 export function faqPage(lang) {

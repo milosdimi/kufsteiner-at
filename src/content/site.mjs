@@ -34,6 +34,7 @@ export const SITE = {
   court: 'Landesgericht Innsbruck',
   uid: 'ATU65163538',
   ceo: 'Radoslava Veselinovic',
+  indexnow: 'c99c6cb140d300e81dad3b0fdab98dc3', // IndexNow-Schlüssel (öffentlich, Datei /<key>.txt)
   // Schwesterunternehmen in Serbien
   rs: {
     name: 'Kufsteiner d.o.o.', legalName: 'KUFSTEINER – ČIŠĆENJE FASADA I GRADA EXPORT-IMPORT d.o.o. Kruševac',
