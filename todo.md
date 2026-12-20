@@ -153,7 +153,7 @@ Diese Dateien aus `C:\DEV\kufsteiner` übernehmen und anpassen:
 - [x] robots.txt: eine Gruppe für alle Bots inkl. KI-Bots, /mailer.php für alle gesperrt
 - [x] llms.txt mit Fakten + FAQ, neu llms-full.txt (alle Leistungen DE/EN + FAQ)
 - [x] IndexNow: Schlüsseldatei + Ping an Bing & Co. nach jedem Deploy
-- [ ] Milos: Bing Webmaster Tools (Import aus Search Console), wichtig für ChatGPT/Copilot
+- [x] (20.12.2026: Sitemap 40 Seiten, IndexNow HTTP 202) Milos: Bing Webmaster Tools (Import aus Search Console), wichtig für ChatGPT/Copilot
 - [ ] Milos/Kunde: WKO Firmen A-Z, Herold.at, Apple Business Connect: gleiche Daten (Name, Adresse, Telefon, Website)
 - [ ] Kunde: Google-Bewertungen sammeln (Link aus dem Business Profile an zufriedene Kunden)
 
