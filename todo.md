@@ -39,10 +39,10 @@ Status-Legende: `[x]` erledigt · `[ ]` offen · `[?]` wartet auf Info von Milos
 **Logo:** neues AT-Logo aus `img/logo/kufsteiner-logo02.jpg`, `npm run logo` erzeugt alle Varianten. Wenn möglich Vektor-Datei (SVG/AI/PDF) vom Grafiker besorgen.
 **Extern:** Seite lädt nichts von fremden Servern (nur Google Maps nach Klick).
 
-**Fehler aus der rs-Vorlage, hier behoben, auf kufsteiner.rs noch offen:**
-- [ ] Formular Schritt 5 am Handy zu breit (DE bei 390 px: 421 px). Fix: CSS-Block „Formular am Handy“ am Ende von `main.css` übernehmen
-- [ ] „häufige fragen“ klein geschrieben auf den deutschen Leistungsseiten (`servicePage` in `templates.mjs`)
-- [ ] `build/test-form.mjs`: prüft jetzt auch die Fehlermeldung und bricht bei Fehlern ab
+**Fehler aus der rs-Vorlage: am 20.12.2026 auch in kufsteiner.rs behoben** (Milos committet dort selbst). Dazu: Silbentrennung der Überschriften erst ab 340 px statt 360 px (beide Projekte).
+- [x] Formular Schritt 5 am Handy zu breit (DE bei 390 px: 421 px). Fix: CSS-Block „Formular am Handy“ am Ende von `main.css` übernehmen
+- [x] „häufige fragen“ klein geschrieben auf den deutschen Leistungsseiten (`servicePage` in `templates.mjs`)
+- [x] `build/test-form.mjs`: prüft jetzt auch die Fehlermeldung und bricht bei Fehlern ab
 
 **Vor dem Go-live:**
 - [x] Postfach `anfrage@kufsteiner-gebaeudereinigung.at` erstellt (Absender des Formulars)

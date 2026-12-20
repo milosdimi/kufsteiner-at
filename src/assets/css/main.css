@@ -577,7 +577,7 @@ a:hover .link .i, .link:hover .i { transform: translateX(4px); }
 .tile { min-width: 0; }
 .tile__label { min-width: 0; max-width: 100%; hyphens: auto; overflow-wrap: anywhere; }
 @media (max-width: 400px) { .tile__label { font-size: .84rem; } .tile { padding-inline: .4rem; } }
-@media (max-width: 360px) { .h1, .h2, .h3 { hyphens: auto; overflow-wrap: anywhere; } .lead, .small { overflow-wrap: anywhere; } }
+@media (max-width: 340px) { .h1, .h2, .h3 { hyphens: auto; overflow-wrap: anywhere; } .lead, .small { overflow-wrap: anywhere; } }
 @media (max-width: 350px) { .qf__nav { gap: .5rem; } .qf__nav .btn { padding-inline: 1rem; } }
 /* Header: Menüpunkte nie umbrechen, auf kleinen Laptops etwas enger */
 .hdr__nav > ul > li > a { white-space: nowrap; }
