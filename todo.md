@@ -12,7 +12,7 @@ Status-Legende: `[x]` erledigt · `[ ]` offen · `[?]` wartet auf Info von Milos
 
 ## 0. Stand 20.12.2026 (zuerst lesen)
 
-**Neue Seite ist lokal fertig gebaut, aber noch nicht committet und nicht live.** Alte Dateien im Root sind unverändert.
+**Neue Seite ist LIVE (20.12.2026, GitHub Actions grün).** Alte Dateien liegen noch im Repo-Root und auf dem Server, Aufräumen siehe Phase 7.
 
 - Ansehen: `npm run dev` → http://localhost:8080 · Prüfen: `npm test`
 - 40 Seiten (DE + EN), 13 Leistungen, Formular + mailer.php lokal getestet
@@ -24,7 +24,7 @@ Status-Legende: `[x]` erledigt · `[ ]` offen · `[?]` wartet auf Info von Milos
 - Kein 24/7, normale Zeiten: Mo–Fr 08–17 (stand so auf der alten Seite)
 - "Meisterbetrieb" groß in der Hauptüberschrift der Startseite, dazu in Über uns, Leistungen, FAQ, Footer und Mail-Signatur (EN: "master-certified"). "Meisterbetrieb seit 2006" von Milos bestätigt (20.12.2026)
 - Wunsch Geschäftsführung: Kufstein-Foto (img/kufstein-bg.jpg, Festung) als Bildband auf der Startseite zwischen Leistungen und "Warum wir" (20.12.2026). Foto ist von Pixabay (Milos)
-- [ ] Nach dem Livegang: alte Root-Dateien (HTML/css/js/en) und unbenutzte Bilder aufräumen, vorher Liste an Milos
+- [x] Repo aufgeräumt (20.12.2026), Server-Aufräumen siehe Phase 7
 - Gebiet Kufstein und Umgebung, Domain läuft über SkyHosting
 
 **Von Claude so angenommen, bitte bestätigen:**
@@ -143,7 +143,7 @@ Diese Dateien aus `C:\DEV\kufsteiner` übernehmen und anpassen:
 - [x] FTP-Account angelegt: `deploy@kufsteiner-gebaeudereinigung.at`, zeigt auf den Domain-Ordner, Server `ftp.kufsteiner.rs`, Port 21 (FTPS explizit)
 - [x] 3 GitHub-Secrets eingetragen (20.12.2026): `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD` (Passwort nie an Claude schicken lassen)
 - [ ] Backup des alten Ordners herunterladen (Milos)
-- [ ] **Ja, ist so** (cPanel Git Version Control, Pfad = Domain-Ordner, Branch master, 20.12.2026). Bis dahin dort NIE „Update from Remote“ klicken, sonst kommen die alten Root-HTML-Dateien zurück. Danach: nach Go-live entfernen + `.git` im Ordner löschen (nie „Update from Remote" klicken)
+- [x] **Erledigt 20.12.2026:** Eintrag in cPanel Git Version Control entfernt und `.git` im Domain-Ordner gelöscht (von Milos). Dort nie wieder ein Repo für diesen Ordner einrichten.
 - [x] E-Mail-Zustellbarkeit: SPF, DKIM, DMARC (p=none) und PTR in cPanel alle "Valid" (20.12.2026)
 
 ### Phase 7: Nach Go-live
@@ -152,7 +152,7 @@ Diese Dateien aus `C:\DEV\kufsteiner` übernehmen und anpassen:
 - [ ] PageSpeed (pagespeed.web.dev) **einmal** laufen lassen
 - [ ] Search Console: Domain-Property, neue Sitemap einreichen (alte entfernen, wenn neue grün), Startseiten „Indexierung beantragen"
 - [ ] Rich-Results-Test (FAQ-Rich-Results zeigt Google seit 2023 nur Behörden/Gesundheit, das ist normal)
-- [ ] Alte Dateien aus dem Repo löschen (Root-HTML, `en/*.html`, css/, js/, alte robots/sitemap), `img/` bleibt
+- [x] Alte Dateien aus dem Repo gelöscht (20.12.2026): Root-HTML, en/, css/, js/, alte robots/sitemap/404 und unbenutzte Bilder. In `img/` bleiben nur die Quellbilder für den Build (+ Original trockeneis-video.mp4)
 - [ ] Alte Dateien auf dem Server löschen (FTP-Deploy löscht nichts!): css/, js/, img/, alte *.html. **Nicht** löschen: `.well-known`, `.ftp-deploy-sync-state.json`, `.htaccess`, neue Dateien
 - [ ] Google Business Profile aktualisieren, Bewertungen sammeln → später `aggregateRating`
 
