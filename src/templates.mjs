@@ -76,6 +76,7 @@ function orgSchema(lang) {
     areaServed: SITE.areas.map((a) => ({ '@type': 'City', name: a })).concat([{ '@type': 'AdministrativeArea', name: 'Tirol' }]),
     sameAs: [SITE.social.facebook, SITE.maps],
     contactPoint: SITE.phones.map((p) => ({ '@type': 'ContactPoint', telephone: p.display, contactType: 'customer service', name: p.label[lang], availableLanguage: ['German', 'English'], areaServed: 'AT' })),
+    subOrganization: { '@type': 'Organization', '@id': SITE.rs.url + '/#business', name: SITE.rs.name, url: SITE.rs.url + '/' },
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
       name: UI[lang].nav.services,

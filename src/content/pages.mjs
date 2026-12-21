@@ -103,7 +103,7 @@ export const ABOUT = {
       ['hand-heart', 'Vertrauen', 'Wir behandeln Ihre Räume wie unsere eigenen – diskret und respektvoll.'],
     ],
     placesTitle: 'Kufstein und Kruševac',
-    places: [['kufstein-bg', 'Kufstein, Österreich', 'Unser Sitz und unser Einsatzgebiet.'], ['krusevac', 'Kruševac, Serbien', `Standort unseres Schwesterunternehmens <a href="${SITE.rs.url}" target="_blank" rel="noopener">Kufsteiner d.o.o.</a>`]],
+    places: [['kufstein-bg', 'Kufstein, Österreich', 'Unser Sitz und unser Einsatzgebiet.'], ['krusevac', 'Kruševac, Serbien', `Standort unseres Tochterunternehmens <a href="${SITE.rs.url}" target="_blank" rel="noopener">Kufsteiner d.o.o.</a>`]],
     facts: [['2006', 'gegründet in Kufstein'], ['20+', 'Jahre Erfahrung'], [COUNT, 'Leistungsbereiche'], ['2', 'Länder: Österreich und Serbien']],
   },
   en: {
@@ -124,7 +124,7 @@ export const ABOUT = {
       ['hand-heart', 'Trust', 'We treat your space like our own – discreetly and respectfully.'],
     ],
     placesTitle: 'Kufstein and Kruševac',
-    places: [['kufstein-bg', 'Kufstein, Austria', 'Our home and service area.'], ['krusevac', 'Kruševac, Serbia', `Home of our sister company <a href="${SITE.rs.url}" target="_blank" rel="noopener">Kufsteiner d.o.o.</a>`]],
+    places: [['kufstein-bg', 'Kufstein, Austria', 'Our home and service area.'], ['krusevac', 'Kruševac, Serbia', `Home of our subsidiary <a href="${SITE.rs.url}" target="_blank" rel="noopener">Kufsteiner d.o.o.</a>`]],
     facts: [['2006', 'founded in Kufstein'], ['20+', 'years of experience'], [COUNT, 'service areas'], ['2', 'countries: Austria and Serbia']],
   },
 };

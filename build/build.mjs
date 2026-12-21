@@ -115,7 +115,7 @@ function emit(lang, page, alternates, out, extra = {}) {
   const file = alternates[lang].endsWith('/') ? alternates[lang] + 'index.html' : alternates[lang];
   write(file, html);
   // Bilder der Seite für die Bild-Sitemap (max. 6, als 1200er-JPG)
-  const imgs = [...new Set([...html.matchAll(/\/assets\/img\/([a-z0-9-]+?)-\d+\.(?:webp|avif)/g)].map((m) => m[1]))].filter((n) => imageMeta[n]).slice(0, 6);
+  const imgs = [...new Set([...html.matchAll(/\/assets\/img\/([\w-]+?)-\d+\.(?:webp|avif)/g)].map((m) => m[1]))].filter((n) => imageMeta[n]).slice(0, 6);
   if (!extra.noindex) pages.push({ path: alternates[lang], alternates, lang, imgs });
 }
 const alt = (page) => Object.fromEntries(LANGS.map((l) => [l, T.url(page, l)]));
@@ -235,7 +235,7 @@ const contact = `${SITE.phones.map((p) => `- Telefon (${p.label.de}): ${p.displa
 - Angebot anfragen: ${SITE.url}${ROUTES.contact.de}`;
 const company = `- Firmenname: ${SITE.legalName}
 - Firmenbuch: ${SITE.fn}, ${SITE.court}; UID: ${SITE.uid}
-- Schwesterunternehmen in Serbien: ${SITE.rs.name}, ${SITE.rs.city}, ${SITE.rs.url}`;
+- Tochterunternehmen in Serbien: ${SITE.rs.name}, ${SITE.rs.city}, ${SITE.rs.url}`;
 
 write('llms.txt', `# ${SITE.name} – Gebäudereinigung in Kufstein, Tirol (Österreich)
 

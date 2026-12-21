@@ -35,7 +35,7 @@ export const SITE = {
   uid: 'ATU65163538',
   ceo: 'Radoslava Veselinovic',
   indexnow: 'c99c6cb140d300e81dad3b0fdab98dc3', // IndexNow-Schlüssel (öffentlich, Datei /<key>.txt)
-  // Schwesterunternehmen in Serbien
+  // Tochterunternehmen in Serbien (die GmbH besitzt die d.o.o.)
   rs: {
     name: 'Kufsteiner d.o.o.', legalName: 'KUFSTEINER – ČIŠĆENJE FASADA I GRADA EXPORT-IMPORT d.o.o. Kruševac',
     street: 'Fransa De Perea 18', zip: '37000', city: 'Kruševac', url: 'https://kufsteiner.rs',
